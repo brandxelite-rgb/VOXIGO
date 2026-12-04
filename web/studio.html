@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voxigo AI Company Portal</title><link rel="stylesheet" href="/studio.css"><script src="/studio.js" defer></script><script src="/full.js" defer></script><script src="/builder.js" defer></script><script src="/skills.js" defer></script><script src="/media-studio.js" defer></script></head>
+<body>
+<aside class="side">
+  <div class="brand"><span class="brandmark">V</span><span>Voxigo<span class="subbrand">AI Company Portal</span></span></div>
+  <nav id="nav" aria-label="Workspace sections" hidden>
+    <button data-view="agents">Agent directory</button><button data-view="memory">Memory</button><button data-view="skills">Prompt studio</button><button data-view="learning">Machine learning</button><button data-view="tasks">Tasks & schedules</button><button data-view="staff">Team access</button><button data-view="referrals">Referrals</button>
+    <button data-view="integrations">Live tools</button><button data-view="builder">AI & Coding</button><button data-view="skillcenter">Skill Center</button><button data-view="mediastudio">Media Studio</button><a href="/operations">Operations console ↗</a>
+  </nav>
+  <div class="side-foot"><span id="side-label">WORKSPACE ACCESS</span><button id="exit" class="quiet" hidden type="button">Sign out</button></div>
+</aside>
+<main class="main">
+  <header class="hero"><p id="eyebrow" class="eyebrow">VOXIGO / CONTROL CENTER</p><h1 id="page-title">AI staff. One workspace.</h1><p id="page-summary">Manage your agents, their knowledge, and the work they do.</p></header>
+  <p id="notice" class="notice" role="status" aria-live="polite"></p>
+  <section id="login" class="panel login">
+    <div class="overline">SECURE ACCESS</div><h2>Open your workspace</h2>
+    <form id="access"><label>Panel<select name="panel"><option value="workspace">Company or staff</option><option value="platform">Platform super admin</option></select></label><label id="secret-field">Access token<input name="secret" type="password" autocomplete="off" required maxlength="256"></label><button>Continue</button></form>
+    <p id="signin-context" class="muted">Your token is held only for this page session. Platform and company credentials are separate.</p>
+  </section>
+  <div id="admin" hidden>
+    <div class="toolbar"><label>Working with<select id="pick-agent"></select></label><p id="agent-context" class="muted"></p></div>
+    <section id="view-agents" class="view">
+      <div id="company-stats" class="stats"></div>
+      <section class="panel"><div class="overline">YOUR TEAM</div><h2>Agent directory</h2><div id="agents" class="cards"></div></section>
+      <section class="panel"><div class="overline">ADD OR EDIT</div><h2 id="agent-edit-title">Add an agent</h2>
+        <form id="agent-form"><input name="id" type="hidden"><div class="fields">
+          <label>Name<input name="name" maxlength="70" required></label><label>Role<select name="role"></select></label>
+          <label>Access<select name="audience"><option value="public">Public</option><option value="staff">Staff</option><option value="owner">Owner only</option></select></label>
+          <label>Voice<select name="voice"></select></label><label>Avatar<select name="avatar"></select></label>
+          <label>WhatsApp number ID<input name="whatsapp_id" inputmode="numeric"></label><label>Ordinary phone line<input name="phone" type="tel" placeholder="+1…"></label>
+          <label class="tick"><input name="enabled" type="checkbox" checked> Enabled</label>
+        </div><div class="actions"><button>Save agent</button><button type="button" class="secondary" id="reset-agent">New agent</button><button type="button" class="secondary" id="preview-voice">Preview voice</button></div></form>
+      </section>
+    </section>
+    <section id="view-memory" class="view" hidden>
+      <section class="panel"><div class="overline">AGENT-SPECIFIC CONTEXT</div><h2>Approved memory</h2><p class="muted">Save a preference, operating fact, or decision. Only matching notes are retrieved when you enable memory in the prompt preview.</p>
+        <form id="memory-form"><input name="id" type="hidden"><div class="fields"><label>Title<input name="title" maxlength="90" required></label><label>Expiry in days (0 = none)<input name="days" type="number" min="0" max="365" value="0" required></label></div><label>Memory note<textarea name="body" maxlength="1000" required></textarea></label><div class="actions"><button>Save memory</button><button id="reset-memory" class="secondary" type="button">Clear</button></div></form><div id="memory-list" class="records"></div>
+      </section>
+    </section>
+    <section id="view-skills" class="view" hidden>
+      <div class="split">
+        <section class="panel"><div class="overline">INSTRUCTIONS & EXAMPLES</div><h2>Develop a skill</h2>
+          <form id="skill-form"><label>Skill name<input name="title" maxlength="70" required></label><label>Agent prompt<textarea name="instruction" maxlength="2000" placeholder="Explain what to do, what not to do, and when to ask for help." required></textarea></label><label>Example input and expected output<textarea name="example" maxlength="3000"></textarea></label><button>Save draft version</button></form>
+          <div id="versions" class="records"></div>
+        </section>
+        <section class="panel"><div class="overline">MODEL PLAYGROUND</div><h2>Test before publishing</h2>
+          <form id="play"><label>Version<select name="draft"></select></label><label>Test message<textarea name="message" maxlength="2000" required></textarea></label>
+            <label class="tick"><input name="memory" type="checkbox"> Retrieve matching approved memories</label>
+            <label class="tick"><input name="web" type="checkbox"> Allow public web search</label><button>Run preview</button>
+          </form><div id="preview" class="result muted">An API key is required for a live model reply.</div>
+        </section>
+      </div>
+    </section>
+    <section id="view-learning" class="view" hidden>
+      <div class="split">
+        <section class="panel"><div class="overline">SUPERVISED ML</div><h2>Labeled examples</h2><p class="muted">Training examples teach the classifier. Evaluation examples stay out of training and measure how well it handles unseen text.</p>
+          <form id="example"><div class="fields"><label>Label<select name="label"></select></label><label>Set<select name="split"><option value="train">Training</option><option value="eval">Evaluation</option></select></label></div><label>Inquiry example<textarea name="body" required maxlength="500"></textarea></label><button>Add example</button></form><div id="examples" class="records"></div>
+        </section>
+        <section class="panel"><div class="overline">MODEL REGISTRY</div><h2>Train and evaluate</h2><p class="muted">Train this agent’s classifier, review its held-out score, then choose which version to activate. Predictions are suggestions only.</p>
+          <button id="train">Train new version</button><div id="models" class="records"></div>
+          <form id="predict"><label>New inquiry<textarea name="text" required maxlength="1500"></textarea></label><button>Classify inquiry</button></form><div id="prediction" class="result muted"></div>
+        </section>
+      </div>
+    </section>
+    <section id="view-staff" class="view" hidden>
+      <section class="panel"><div class="overline">ASSIGNED ACCESS</div><h2>Team permissions</h2>
+        <form id="invite"><div class="fields"><label>Staff name<input name="name" maxlength="60" required></label><label>Assigned agent<select name="agent"></select></label></div><label id="staff-email" hidden>Verified sign-in email<input name="email" type="email"></label><button id="staff-submit">Issue staff access token</button></form><div id="staff-token" class="result" hidden></div><div id="staff-list" class="records"></div>
+      </section>
+    </section>
+    <section id="view-tasks" class="view" hidden>
+      <div class="split"><section class="panel"><div class="overline">BACKGROUND WORK</div><h2>Assign a task</h2>
+      <form id="new-task"><label>Agent<select name="agent"></select></label><label>Task type<select name="kind"><option value="reminder">Reminder</option><option value="briefing">Assigned lead briefing</option><option value="classify">Classify an inquiry</option></select></label><label>Title<input name="title" maxlength="90" required></label><label>Reminder or inquiry text<textarea name="input" maxlength="1500"></textarea></label><div class="fields"><label>Start time (empty = now)<input name="when" type="datetime-local"></label><label>Repeat every (minutes, 0 = never)<input name="repeat_minutes" type="number" min="0" max="259200" value="0" required></label></div><button>Schedule task</button></form>
+      <p class="muted">The jobs worker must be running. Results stay in the company portal; this build doesn’t push notifications.</p></section>
+      <section class="panel"><div class="overline">ACTIVITY</div><h2>Task timeline</h2><button id="refresh-tasks" type="button" class="secondary">Refresh</button><div id="task-list" class="records"></div></section></div>
+    </section>
+    <section id="view-referrals"  class="view" hidden>
+      <div id="referral-stats" class="stats"></div>
+      <section class="panel"><div class="overline">GROW YOUR NETWORK</div><h2>Invite a company</h2>
+      <p class="muted">Each approved company that activates its workspace earns you 100 non-cash points.</p>
+      <label>Your referral link<input id="referral-url" readonly placeholder="Generate a link to get started"></label>
+      <div class="actions"><button id="referral-generate" type="button">Generate link</button><button id="referral-copy" type="button" class="secondary">Copy link</button><button id="referral-rotate" type="button" class="secondary">Rotate link</button></div>
+      <p class="muted">Rotating a link stops new signups on the old link. It doesn’t affect requests already submitted.</p></section>
+    </section>
+    <section id="view-integrations" class="view" hidden>
+      <section class="panel"><div class="overline">CONTROL CENTER</div><h2>Live tools and providers</h2><p class="muted">These integrations need operator configuration. Read-only actions can’t send messages, pay bills, or control an unmanaged machine.</p><div id="full-state" class="stats"></div><button id="full-refresh" type="button" class="secondary">Refresh provider status</button></section>
+      <div class="split">
+        <section class="panel"><div class="overline">PSTN / REALTIME VOICE</div><h2>Call controls</h2>
+        <form id="full-voice-pref"><label>Agent<select name="agent"></select></label><label>Approved human transfer number<input name="transfer_to" type="tel" placeholder="+1…" required></label><button>Save transfer destination</button></form>
+        <form id="full-callback"><label>Agent<select name="agent"></select></label><label>Callback number<input name="to" type="tel" placeholder="+1…" required></label><label class="tick"><input name="consent" type="checkbox" required> Customer explicitly requested this callback</label><button>Approve and place callback</button></form>
+        <div id="full-calls" class="records"></div></section>
+        <section class="panel"><div class="overline">CONNECTED BUSINESS APPS</div><h2>Google and ERP</h2><div class="actions"><button id="full-google" type="button">Connect Google</button><button id="full-google-disconnect" type="button" class="secondary">Disconnect</button></div><div class="actions">
+        <button type="button" data-connector="gmail" class="secondary">Gmail</button><button type="button" data-connector="calendar" class="secondary">Calendar</button><button type="button" data-connector="drive" class="secondary">Drive</button><button type="button" data-connector="erp" class="secondary">ERP</button></div>
+        <pre id="full-connector-result" class="result muted"></pre>
+        <form id="full-erp-draft"><label>Lead to sync<select name="lead_id"></select></label><button>Prepare ERP record</button></form>
+        <pre id="full-erp-preview" class="result muted"></pre><div class="actions"><button id="full-erp-approve" type="button" class="secondary" disabled>Approve exact record</button><button id="full-erp-send" type="button" disabled>Send approved record to ERP</button></div></section>
+      </div>
+      <div class="split">
+        <section class="panel"><div class="overline">DESKTOP AND RESEARCH</div><h2>Agent computer</h2><div id="full-desktops" class="records"></div>
+        <form id="full-browse"><label>Agent<select name="agent"></select></label><label>Public HTTPS page<input name="url" type="url" required></label><label class="tick"><input name="follow" type="checkbox"> Follow a bounded set of same-site links</label><button>Queue web research</button></form>
+        <form id="full-media"><label>Agent<select name="agent"></select></label><label>Video file<input name="file" type="file" accept="video/*" required></label>
+        <div class="fields"><label>Start seconds<input name="start_seconds" type="number" min="0" step="0.01" value="0" required></label><label>Duration seconds<input name="duration_seconds" type="number" min="1" max="60" value="15" required></label></div>
+        <label class="tick"><input name="mute" type="checkbox"> Mute audio</label><button>Upload and queue edit</button></form><div id="full-work" class="records"></div></section>
+        <section class="panel"><div class="overline">BACKGROUND ALERTS</div><h2>Notification inbox</h2><form id="full-notify-settings"><label class="tick"><input name="enabled" type="checkbox"> Enable notifications</label><label class="tick"><input name="job_success" type="checkbox"> Task completions</label><label class="tick"><input name="job_failure" type="checkbox"> Task failures</label><button>Save inbox preferences</button></form><button id="full-notify-browser" type="button" class="secondary">Show browser alerts while this tab is open</button><div id="full-inbox" class="records"></div></section>
+      </div>
+      <section class="panel"><div class="overline">HOSTED BILLING</div><h2>Subscription and billing</h2><p class="muted">You’ll review your price and enter payment details only on the provider’s checkout page.</p><form id="full-checkout"><div class="fields"><label>Payment provider<select name="provider"><option value="stripe">Stripe</option><option value="razorpay">Razorpay</option></select></label><label>Plan<select name="plan"></select></label></div><button>Open hosted checkout</button></form><button id="full-billing-portal" class="secondary" type="button">Open customer billing portal</button><div id="full-billing-state" class="result muted"></div><div id="full-plan-state" class="result muted"></div></section>
+    </section>
+    <section id="view-builder" class="view" hidden>
+      <section class="panel"><div class="overline">OPENAI / AGENT MODELS</div><h2>Choose what powers each agent</h2><p class="muted">Model access is through your company’s OpenAI API keys. Do not paste secrets or private code into prompts unless your company policy allows it.</p>
+      <form id="builder-models"><div class="fields"><label>Agent<select name="agent"></select></label><label>Chat model<select name="chat_model"></select></label><label>Coding model<select name="coding_model"></select></label><label>Daily requests<input type="number" name="daily_requests" min="1" step="1" required value="20"></label></div><button>Save model settings</button></form>
+      <form id="builder-model-test"><div class="fields"><label>Agent<select name="agent"></select></label><label>Task<select name="task"><option value="chat">Chat</option><option value="code">Code help</option></select></label></div><label>Prompt<textarea name="message" maxlength="8000" required></textarea></label><label class="tick"><input type="checkbox" name="memory"> Include matching approved agent memory</label><button>Run request</button></form>
+      <div id="builder-model-usage" class="result muted"></div><pre id="builder-model-result" class="result muted"></pre></section>
+      <section class="panel"><div class="overline">PROJECTS / FULL STACK</div><h2>Software development studio</h2>
+      <div class="split"><div><form id="builder-project-create"><label>Agent<select name="agent"></select></label><label>Project name<input name="name" maxlength="80" required></label><label>Starter app<select name="template"></select></label><button>Create project</button></form><label>Open project<select id="builder-project-select"></select></label><button id="builder-project-download" class="secondary" type="button">Download source ZIP</button>
+      <form id="builder-project-propose"><label>What should the agent change?<textarea name="prompt" maxlength="1700" required></textarea></label><label>Include up to eight source files (optional)<select name="paths" multiple size="4"></select></label><label class="tick"><input type="checkbox" name="allow_provider" required> Allow OpenAI to see the selected project context for this proposal</label><button>Propose code changes</button></form></div>
+      <div id="builder-project-work"><form id="builder-file-edit"><label>Project file<select id="builder-file-list"></select></label><label>Source<textarea name="content" rows="14" spellcheck="false" maxlength="65536"></textarea></label><button>Save this version</button></form></div></div>
+      <div id="builder-proposals" class="records"></div></section>
+    </section>
+    <section id="view-skillcenter" class="view" hidden>
+      <div class="split">
+        <section class="panel"><div class="overline">ROLE CAPABILITIES</div><h2>Agent skill assignment</h2>
+        <label>Agent<select id="skill-agent"></select></label><p id="skill-role-context" class="muted"></p><div id="skill-checklist" class="records"></div>
+        <button id="skill-save" type="button">Save allowed skills</button></section>
+        <section class="panel"><div class="overline">PRACTICAL REPORTS</div><h2>Run a skill</h2>
+        <form id="skill-run"><label>Skill<select name="skill"></select></label><p id="skill-desc" class="muted"></p><button id="skill-example" class="secondary" type="button" hidden>Load example input</button>
+          <label>Input format<select name="format"><option value="auto">Automatic</option><option value="text">Text</option><option value="python">Python</option><option value="json">JSON</option><option value="dockerfile">Dockerfile</option><option value="yaml">YAML</option><option value="log">Log</option></select></label>
+          <label>Material to review<textarea name="input" rows="8" maxlength="32000" required placeholder="Paste a brief, supplied code, or an HTML sample. Never paste passwords or keys."></textarea></label>
+          <label>Optional context<textarea name="context" maxlength="4000"></textarea></label><div class="fields"><label>Target audience<input name="audience" maxlength="120"></label><label>Goal<input name="goal" maxlength="120"></label><label>Platform or channel<input name="platform" maxlength="80"></label><label>Duration seconds (optional)<input name="duration" type="number" min="1" max="86400"></label><label>Page URL for SEO context (optional)<input name="url" type="url"></label></div>
+          <label id="skill-refine-area" class="tick"><input name="refine" type="checkbox"> Allow OpenAI to refine the generated report</label>
+          <div id="skill-schedule-area" hidden><p class="muted">A scheduled report uses this saved input; it does not pull fresh business data.</p><div class="fields"><label>Start (blank = now)<input name="when" type="datetime-local"></label><label>Repeat minutes (0 = once)<input name="repeat_minutes" type="number" min="0" value="0"></label></div></div>
+          <button id="skill-run-now" name="action" value="run">Run skill</button> <button id="skill-schedule" name="action" value="schedule" class="secondary" hidden>Schedule report</button>
+        </form><pre id="skill-result" class="result muted"></pre></section>
+      </div>
+    </section>
+    <section id="view-mediastudio" class="view" hidden>
+      <section class="panel"><div class="overline">CREATIVE OPERATIONS</div><h2>Media Studio</h2><p class="muted">Upload approved media, choose edits, and download a new file. This does not publish or overwrite the source.</p><label>Agent<select id="media-studio-agent"></select></label><button type="button" class="secondary" id="media-studio-refresh">Refresh render jobs</button><p id="media-studio-state" class="muted"></p></section>
+      <div class="split">
+        <section class="panel"><div class="overline">PHOTO</div><h2>Crop and improve a photo</h2>
+        <form id="photo-studio"><label>JPEG or PNG file<input name="file" type="file" accept="image/jpeg,image/png" required></label>
+          <fieldset><legend>Crop in pixels (optional)</legend><div class="fields"><label>Left<input name="crop_x" type="number" min="0" value="0"></label><label>Top<input name="crop_y" type="number" min="0" value="0"></label><label>Width<input name="crop_width" type="number" min="1"></label><label>Height<input name="crop_height" type="number" min="1"></label></div></fieldset>
+          <fieldset><legend>Resize (optional)</legend><div class="fields"><label>Width<input name="width" type="number" min="1"></label><label>Height<input name="height" type="number" min="1"></label></div></fieldset>
+          <div class="fields"><label>Rotate<select name="angle"><option value="0">None</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
+          <label>Brightness<input name="brightness" type="number" step=".05" min=".1" max="3" value="1"></label><label>Contrast<input name="contrast" type="number" step=".05" min=".1" max="3" value="1"></label><label>Output format<select name="format"><option value="png">PNG</option><option value="jpeg">JPEG</option></select></label></div><button>Upload and queue photo</button>
+        </form><div id="photo-studio-jobs" class="records"></div></section>
+        <section class="panel"><div class="overline">VIDEO</div><h2>Build a clip sequence</h2>
+        <form id="video-studio"><label>MP4 clips<input name="files" type="file" accept="video/mp4,.mp4" multiple required></label><div id="video-clips" class="records"></div>
+          <div class="fields"><label>Output shape<select name="aspect"><option value="vertical">9:16 (vertical)</option><option value="landscape">16:9 (landscape)</option><option value="square">1:1 (square)</option></select></label><label>Fit<select name="fit"><option value="fill">Fill and crop</option><option value="pad">Fit with padding</option></select></label><label>Frames per second<select name="fps"><option>30</option><option>24</option></select></label></div><button>Upload clips and queue video</button>
+        </form><div id="video-studio-jobs" class="records"></div></section>
+      </div>
+    </section>
+  </div>
+  <div id="platform" hidden>
+    <div id="platform-stats" class="stats"></div>
+    <div class="split">
+      <section class="panel"><div class="overline">ORGANIZATIONS</div><h2>Workspace directory</h2><div id="workspace-list" class="records"></div></section>
+      <div><section class="panel"><h2>Create workspace</h2><form id="new-workspace"><label>Workspace slug<input name="slug" placeholder="example-co" required></label><label>Company name<input name="name" required></label><label id="owner-email" hidden>Verified owner sign-in email<input name="owner_email" type="email"></label><button>Create workspace</button></form><div id="owner-token" class="result" hidden></div></section>
+      <section class="panel"><h2>Authorize a verified channel</h2><form id="authorize"><label>Workspace<select name="slug"></select></label><label>Channel<select name="channel"><option value="whatsapp">WhatsApp</option><option value="phone">Phone</option></select></label><label>Provider ID or E.164 number<input name="address" required></label><button>Authorize channel</button></form></section></div>
+    </div>
+    <section class="panel"><div class="overline">INVITE PROGRAM</div><h2>Referral review</h2><p class="muted">Review reported company and contact details before approving. Points post only after the approved company claims its workspace.</p><div id="referral-review" class="records"></div></section>
+  </div>
+  <section id="desk"  class="panel" hidden><div class="overline">MY ASSIGNMENTS</div><h2 id="desk-title">Staff workbench</h2><div id="desk-leads" class="records"></div></section>
+</main></body></html>

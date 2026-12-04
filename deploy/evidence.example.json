@@ -1,0 +1,14 @@
+{
+  "environment": "production",
+  "release": "replace-with-release-identifier",
+  "checks": {
+    "identity": {"result": "pending"},
+    "isolation": {"result": "pending"},
+    "whatsapp": {"result": "pending"},
+    "telephony": {"result": "pending"},
+    "agent_computers": {"result": "pending"},
+    "restore": {"result": "pending"},
+    "billing": {"result": "pending"},
+    "operations": {"result": "pending"}
+  }
+}

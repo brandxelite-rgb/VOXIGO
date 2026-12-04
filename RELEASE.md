@@ -1,0 +1,10 @@
+# Release gates
+The current source is a functional pilot, not production-certified. Treat the following as gates, not future nice-to-haves.
+
+1. **Platform and numbers:** confirm approved WhatsApp use, all business-number registrations, public vs internal contacts, message opt-ins, consent/notice requirements and applicable telecom requirements. Test separate real numbers and carrier routing inbound and outbound. Check sender identity, revoked contacts and canceled or stale approvals.
+2. **Identity:** replace pilot owner tokens with managed OIDC, MFA, session expiry, rotation/revocation, role-based permission tests, and step-up approval. WhatsApp/telephone sender identifiers are not sufficient identity for privileged actions.
+3. **Data and availability:** adopt production database migrations, off-site backups and restore drills, failure and load testing, tenant-scoped secrets, audit export, retention/deletion workflows, TLS, reverse-proxy request limits, alerting and redaction.
+4. **Delivery:** ingest signed provider delivery-status events, build outbox operator review, retain provider message IDs, add monitoring for stuck jobs, and document recovery without double sending. Run opt-in and opt-out end to end across sequential events. Do not enable outbound until these work.
+5. **Voice:** test live normal phone calls for each provisioned number; validate consent, languages, recognition accuracy, latency, and manual takeover. Add streaming realtime speech, interruption handling, and transfer separately if required.
+6. **Agent computer:** run computer and media tools through isolated, auditable per-company workers and a permissions broker. Never give model text unrestricted shell or browser credentials. Add cancellation, budgets, and job retries.
+7. **SaaS operations:** implement customer onboarding and offboarding, billing if needed, quota limits, support escalation, KPI monitoring, and security review. Start with a private pilot and no real customer data until signed off.

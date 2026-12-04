@@ -1,0 +1,7 @@
+FROM python:3.12-slim
+RUN groupadd --system agent && useradd --system --gid agent agent \
+    && mkdir /work && chown agent:agent /work \
+    && printf 'This is the persistent agent work volume.\n' > /work/README.txt && chown agent:agent /work/README.txt
+WORKDIR /work
+USER agent
+CMD ["python","-c","import time; time.sleep(10**8)"]

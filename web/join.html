@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Join Voxigo</title><link rel="stylesheet" href="/studio.css"><script src="/join.js" defer></script></head>
+<body><aside class="side"><div class="brand"><span class="brandmark">V</span><span>Voxigo<span class="subbrand">AI Company Portal</span></span></div><nav><a href="/">Go to sign-in →</a></nav></aside>
+<main class="main">
+<header class="hero"><p class="eyebrow">VOXIGO / INVITATION</p><h1>Start your company workspace</h1><p>Submit a referral request, then claim your workspace after approval.</p></header>
+<p id="notice" class="notice" role="status" aria-live="polite"></p>
+<div class="split">
+<section class="panel">
+<div class="overline">STEP 1</div><h2>Request access</h2>
+<form id="signup"><label>Invitation code<input name="code" required maxlength="64" autocomplete="off"></label>
+<label>Company name<input name="company" required maxlength="80" autocomplete="organization"></label>
+<label>Workspace slug<input name="slug" required maxlength="50" placeholder="example-company" autocapitalize="none"></label>
+<label>Contact email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+<button>Submit referral request</button></form>
+<div id="claim-secret" class="result" hidden></div>
+<p class="muted">The platform administrator can see your contact details to review the application. This pilot doesn’t send a confirmation email.</p>
+</section>
+<section class="panel">
+<div class="overline">STEP 2</div><h2>Check or claim your workspace</h2>
+<form id="claim"><label>Private claim token<input name="claim_token" type="password" required maxlength="64" autocomplete="off"></label>
+<div class="actions"><button name="action" value="status" class="secondary">Check status</button><button name="action" value="claim">Claim workspace</button></div></form>
+<div id="owner-secret" class="result" hidden></div>
+</section>
+</div></main></body></html>

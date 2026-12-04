@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voxigo AI Company Portal</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><main><header><a href="/studio">← Back to control center</a><p>VOXIGO / WORKSPACE</p><h1>AI Company Portal</h1><p>Configure your agents, test inbound routing and review quotes.</p></header>
+<section id="login"><form id="signin"><label>Workspace owner token<input id="token" type="password" autocomplete="off" required></label><button>Open workspace</button></form></section>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="portal" hidden><div class="top"><h2 id="tenant"></h2><button id="logout" type="button">Sign out</button></div>
+<section><h2>AI staff</h2><div id="team" class="grid"></div></section>
+<section><h2 id="form-title">Add agent</h2><form id="agent"><input name="id" type="hidden"><div class="fields">
+<label>Display name<input name="name" maxlength="70" required></label><label>Role<select name="role"></select></label><label>Access<select name="audience"><option value="public">Public</option><option value="staff">Staff only</option><option value="owner">Owner only</option></select></label>
+<label>Voice<select name="voice"></select></label><label>Avatar<select name="avatar"></select></label><label>WhatsApp phone-number ID<input name="whatsapp_id" inputmode="numeric"></label><label>Regular phone number<input name="phone" placeholder="+1…" type="tel"></label><label class="inline"><input name="enabled" type="checkbox" checked> Enabled</label></div>
+<button>Save agent</button> <button type="button" id="clear">Reset</button> <button type="button" id="preview">Preview sound</button></form></section>
+<section><h2>Authorize a staff phone</h2><form id="contact"><div class="fields"><label>International phone<input name="contact" type="tel" required></label><label>Access<select name="level"><option value="staff">Staff</option><option value="owner">Owner</option></select></label></div><button>Authorize phone</button></form></section>
+<section><h2>Test an agent</h2><form id="test"><label>Agent<select name="id"></select></label><label>Message<textarea name="message" maxlength="1500" required></textarea></label><label class="inline"><input name="web" type="checkbox"> Allow public web search for this model preview</label><button name="mode" value="inbound">Simulate incoming message</button> <button name="mode" value="test">Preview model reply</button></form><p id="result"></p></section>
+<section><h2>Agent workspace and skill training</h2>
+<label>Choose agent<select id="workspace-agent"></select></label>
+<form id="file"><label>Workspace file name<input name="filename" placeholder="handoff.md" maxlength="70" required></label><label>Text content<textarea name="content" maxlength="15000"></textarea></label><button>Save workspace file</button></form><div id="files"></div>
+<form id="skill"><label>Skill name<input name="title" maxlength="70" required></label><label>Instructions<textarea name="instruction" maxlength="2000" required></textarea></label><label>Example input and desired answer<textarea name="example" maxlength="3000"></textarea></label><button>Save draft skill</button></form><div id="skills"></div></section>
+<section><h2>Leads and assignments</h2><div id="leads"></div></section>
+<section><h2>Draft or revise a quote</h2><form id="quote"><div class="fields"><label>Lead<select name="lead"></select></label><label>Amount in minor units<input name="amount" type="number" min="0" step="1" required></label><label>Currency<input name="currency" value="AED" maxlength="3" required></label><label>Quote to revise (optional)<select name="id"></select></label></div><label>Quote text<textarea name="body" maxlength="2000" required></textarea></label><button>Save quote</button></form><div id="quotes"></div></section>
+<section><h2>Activity</h2><div id="audit"></div></section>
+</div></main></body></html>

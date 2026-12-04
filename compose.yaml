@@ -1,0 +1,30 @@
+services:
+  portal:
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      BRANDX_DB: /data/brandx.sqlite3
+    volumes: ["brandx-data:/data"]
+  sender:
+    profiles: ["live-send"]
+    build: .
+    env_file: .env
+    command: ["worker"]
+    healthcheck:
+      disable: true
+    environment:
+      BRANDX_DB: /data/brandx.sqlite3
+    volumes: ["brandx-data:/data"]
+  tasks:
+    build: .
+    command: ["jobs-worker"]
+    healthcheck:
+      disable: true
+    environment:
+      BRANDX_DB: /data/brandx.sqlite3
+    volumes: ["brandx-data:/data"]
+volumes:
+  brandx-data:

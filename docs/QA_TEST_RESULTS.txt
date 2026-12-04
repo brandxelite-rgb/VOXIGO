@@ -1,0 +1,12 @@
+Brandx local QA summary (synthetic fixtures, Chromium 158.0.8127.0)
+Ran 125 tests in 22.203s
+OK
+API PASS: real sign-in fixture, specialist/growth reports, actionable JSON error, video state, and source ZIP.
+BROWSER PASS: sign-in/errors, specialist and growth reports, failed video details, upload gating, real photo upload/edit/download, coding ZIP, transfer confirmation, mobile navigation/sign-out.
+Browser smoke passed: sign-in, agent creation, name/voice/avatar, demo lead, quote and owner approval.
+REFERRAL BROWSER PASS: company invitation, applicant signup, platform approval, workspace claim, new owner login, and one referral reward.
+VIDEO BROWSER PASS: two file uploads, clip order/trim, fade and mute settings, worker render, downloaded square 24fps MP4 verified by ffprobe.
+
+Separate local concurrency smoke: 80 requests, 8 workers, all 20 database writes verified.
+
+Docker host and live provider accounts: not run; see docs/QA_RELEASE.md.

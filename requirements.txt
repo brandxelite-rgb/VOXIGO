@@ -1,0 +1,5 @@
+# Required for the Google OAuth token vault. Standard-library application otherwise.
+cryptography==50.0.0
+
+# Used by isolated local photo rendering.
+Pillow==13.0.0

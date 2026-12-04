@@ -1,0 +1,34 @@
+{$BRANDX_DOMAIN} {
+    encode zstd gzip
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        -Server
+    }
+    handle /login {
+        redir /oauth2/sign_in?rd=%2F
+    }
+    handle /oauth2/* {
+        reverse_proxy identity:4180
+    }
+    @callback path /hooks/whatsapp /hooks/voice /hooks/voice/capture /hooks/full/voice/carrier /hooks/full/voice/openai /hooks/full/billing/stripe /hooks/full/billing/razorpay
+    handle @callback {
+        reverse_proxy portal:8080 {
+            header_up -X-Brandx-Proxy-Secret
+            header_up -X-Brandx-Verified-Email
+        }
+    }
+    handle {
+        route {
+            request_header -X-Brandx-Proxy-Secret
+            request_header -X-Brandx-Verified-Email
+            request_header -X-Auth-Request-Email
+            forward_auth identity:4180 {
+                uri /oauth2/auth
+                copy_headers X-Auth-Request-Email>X-Brandx-Verified-Email
+            }
+            reverse_proxy portal:8080 {
+                header_up X-Brandx-Proxy-Secret {$BRANDX_PROXY_SECRET}
+            }
+        }
+    }
+}

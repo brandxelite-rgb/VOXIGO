@@ -1,0 +1,122 @@
+# Optional private single-host release. Requires deliberate configuration and provider validation.
+x-app: &app
+  build:
+    context: .
+    args:
+      PYTHON_BASE_IMAGE: ${BRANDX_PYTHON_IMAGE:?pin a Python image digest}
+  env_file: .env.release
+  volumes: ["release-data:/data","./deploy/evidence.json:/opt/brandx/evidence.json:ro"]
+  environment:
+    BRANDX_DB: /data/brandx.sqlite3
+    BRANDX_RELEASE_MODE: "1"
+  restart: unless-stopped
+services:
+  portal:
+    <<: *app
+    command: ["serve","--host","0.0.0.0"]
+  tasks:
+    <<: *app
+    command: ["jobs-worker"]
+    healthcheck:
+      disable: true
+  sender:
+    <<: *app
+    profiles: ["live-send"]
+    command: ["worker"]
+    healthcheck:
+      disable: true
+  research:
+    <<: *app
+    profiles: ["agent-workspace"]
+    entrypoint: ["python","-m","features.workspace"]
+    command: ["work","--forever","--kind","research"]
+    healthcheck:
+      disable: true
+  media:
+    profiles: ["agent-workspace"]
+    build:
+      context: .
+      dockerfile: deploy/workspace-media.Dockerfile
+      args:
+        PYTHON_BASE_IMAGE: ${BRANDX_PYTHON_IMAGE:?pin a Python image digest}
+    network_mode: none
+    command: ["work","--forever","--kind","media"]
+    environment:
+      BRANDX_DB: /data/brandx.sqlite3
+      BRANDX_ENABLE_AGENT_WORKSPACE: "1"
+    volumes: ["release-data:/data"]
+    read_only: true
+    tmpfs: ["/tmp:size=80m,nosuid,nodev,noexec"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    cpus: 1
+    pids_limit: 80
+    restart: unless-stopped
+  photo:
+    profiles: ["media-studio"]
+    build:
+      context: .
+      dockerfile: deploy/photo-worker.Dockerfile
+      args:
+        PYTHON_BASE_IMAGE: ${BRANDX_PYTHON_IMAGE:?pin a Python image digest}
+    network_mode: none
+    command: ["--db","/data/brandx.sqlite3"]
+    volumes: ["release-data:/data"]
+    read_only: true
+    tmpfs: ["/tmp:size=64m,nosuid,nodev,noexec"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    cpus: 1
+    pids_limit: 60
+    restart: unless-stopped
+  video:
+    profiles: ["media-studio"]
+    build:
+      context: .
+      dockerfile: deploy/workspace-media.Dockerfile
+      args:
+        PYTHON_BASE_IMAGE: ${BRANDX_PYTHON_IMAGE:?pin a Python image digest}
+    entrypoint: ["python","-m","features.video_tools"]
+    network_mode: none
+    command: ["--db","/data/brandx.sqlite3","work","--forever"]
+    environment:
+      BRANDX_ENABLE_AGENT_WORKSPACE: "1"
+      BRANDX_ENABLE_VIDEO_TOOLS: "1"
+    volumes: ["release-data:/data"]
+    read_only: true
+    tmpfs: ["/tmp:size=256m,nosuid,nodev,noexec"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    cpus: 1
+    pids_limit: 80
+    restart: unless-stopped
+  identity:
+    image: ${BRANDX_OAUTH2_PROXY_IMAGE:?pin an oauth2-proxy image digest}
+    env_file: .env.identity
+    restart: unless-stopped
+    environment:
+      OAUTH2_PROXY_HTTP_ADDRESS: "0.0.0.0:4180"
+      OAUTH2_PROXY_PROVIDER: oidc
+      OAUTH2_PROXY_REVERSE_PROXY: "true"
+      OAUTH2_PROXY_SET_XAUTHREQUEST: "true"
+      OAUTH2_PROXY_COOKIE_SECURE: "true"
+      OAUTH2_PROXY_COOKIE_HTTPONLY: "true"
+      OAUTH2_PROXY_INSECURE_OIDC_ALLOW_UNVERIFIED_EMAIL: "false"
+      OAUTH2_PROXY_UPSTREAMS: "static://202"
+  edge:
+    image: ${BRANDX_CADDY_IMAGE:?pin a Caddy image digest}
+    restart: unless-stopped
+    depends_on: [portal, identity]
+    environment:
+      BRANDX_DOMAIN: ${BRANDX_DOMAIN:?set an HTTPS domain}
+      BRANDX_PROXY_SECRET: ${BRANDX_PROXY_SECRET:?set a shared random secret}
+    ports: ["80:80","443:443"]
+    volumes:
+      - "./deploy/Caddyfile:/etc/caddy/Caddyfile:ro"
+      - "edge-data:/data"
+volumes:
+  release-data:
+  edge-data:
